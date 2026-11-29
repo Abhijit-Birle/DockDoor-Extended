@@ -46,11 +46,11 @@ struct ProDockSettingsView: View {
     }
 
     private var enableSection: some View {
-        SettingsSection("Pro Custom Dock") {
+        SettingsSection("Custom Dock") {
             Toggle(isOn: $enableProDock) {
-                Text("Enable Custom Pro Dock")
+                Text("Enable Custom Dock")
             }
-            .settingsAnnotation("Displays a customizable multi-display Dock with ProMotion magnification, pinned folders, and a persistent file tray.")
+            .settingsAnnotation("Displays a customizable multi-display Dock with smooth magnification, pinned folders, and a persistent file tray.")
             .settingsSearchTarget("proDock.enable")
         }
     }

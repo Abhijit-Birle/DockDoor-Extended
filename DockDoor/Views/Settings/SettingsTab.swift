@@ -40,7 +40,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: String(localized: "General", comment: "Settings tab title")
         case .dockPreviews: String(localized: "Dock Previews", comment: "Settings tab title")
-        case .proDock: String(localized: "Pro Dock", comment: "Settings tab title")
+        case .proDock: String(localized: "Custom Dock", comment: "Settings tab title")
         case .windowSwitcher: String(localized: "Window Switcher", comment: "Settings tab title")
         case .gestures: String(localized: "Gestures", comment: "Settings tab title")
         case .keybinds: String(localized: "Keybinds", comment: "Settings tab title")

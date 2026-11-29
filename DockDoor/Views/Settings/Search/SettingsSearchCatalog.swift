@@ -10,11 +10,11 @@ enum SettingsSearchCatalog {
     private static let proDockItems: [SettingsSearchItem] = [
         SettingsSearchItem(
             id: "proDock.enable",
-            title: String(localized: "Enable Custom Pro Dock"),
-            description: String(localized: "Displays a customizable multi-display Dock with ProMotion magnification, pinned folders, and a persistent file tray."),
+            title: String(localized: "Enable Custom Dock"),
+            description: String(localized: "Displays a customizable multi-display Dock with smooth magnification, pinned folders, and a persistent file tray."),
             keywords: ["pro", "dock", "custom", "replacement", "enable"],
             tab: "ProDock",
-            section: String(localized: "Pro Custom Dock"),
+            section: String(localized: "Custom Dock"),
             icon: "dock.arrow.down.rectangle"
         ),
         SettingsSearchItem(

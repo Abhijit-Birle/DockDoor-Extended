@@ -2,11 +2,11 @@
 
 <div align="center">
 
-<img src="Assets/Assets.xcassets/AppIcon.appiconset/AppIcon-iOS-Default-512x512@1x.png" alt="DockDoor Pro Logo" width="128"/>
+<img src="Assets/Assets.xcassets/AppIcon.appiconset/AppIcon-iOS-Default-512x512@1x.png" alt="DockDoor Extended Logo" width="128"/>
 
 </div>
 
-<h1 align="center">DockDoor Pro</h1>
+<h1 align="center">DockDoor Extended</h1>
 
 <div align="center">
 
@@ -15,21 +15,21 @@
 ![macOS](https://img.shields.io/badge/macOS-13%2B-000000?style=for-the-badge&logo=apple&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
 
-**Custom multi-display macOS Dock replacement with live window previews, interactive widgets, AppSense profiles, and a persistent file tray.**
+**Custom multi-display macOS Dock extension with live window previews, interactive widgets, AppSense profiles, and a persistent file tray.**
 
-*Built on top of the open-source [ejbills/DockDoor](https://github.com/ejbills/DockDoor) project.*
+> **Notice:** `DockDoor-Extended` is an independent, open-source GPL-3.0 fork of [ejbills/DockDoor](https://github.com/ejbills/DockDoor). It is **not** affiliated with, endorsed by, or derived from the official closed-source [DockDoor Pro](https://pro.dockdoor.net) app.
 
 </div>
 
 <br/>
 
-![DockDoor Pro Custom Dock and Live Window Previews](resources/pro/scene-previews.webp)
+![DockDoor Extended Custom Dock and Live Window Previews](resources/pro/scene-previews.webp)
 
 ---
 
 ## Table of Contents
 
-1. [Pro Features](#pro-features)
+1. [Extended Features](#extended-features)
    - [Custom Multi-Display Dock](#custom-multi-display-dock)
    - [Pinned Folders, File Tray & Trash](#pinned-folders-file-tray--trash)
    - [Built-in Interactive Dock Widgets](#built-in-interactive-dock-widgets)
@@ -46,26 +46,26 @@
 
 ---
 
-## Pro Features
+## Extended Features
 
 ### Custom Multi-Display Dock
 
-![DockDoor Pro Spring Magnification](resources/web/pro-magnify-poster.webp)
+![DockDoor Extended Spring Magnification](resources/web/pro-magnify-poster.webp)
 
-- **Multi-Display & Per-Display Edge Control:** Run the Pro Dock on **All Displays**, **Primary Display Only**, or configure **Custom per Display** with independent **Bottom**, **Left**, or **Right** screen-edge placement (`ProDockCoordinator`, `ProDockPanel`).
+- **Multi-Display & Per-Display Edge Control:** Run the Custom Dock on **All Displays**, **Primary Display Only**, or configure **Custom per Display** with independent **Bottom**, **Left**, or **Right** screen-edge placement (`ProDockCoordinator`, `ProDockPanel`).
 - **Smooth Magnification & Styling:** Adjustable icon size (`32–96 pt`), cosine-curve hover magnification (`1.1×–2.2×`), corner radius, running/active app indicators, and auto-hide with configurable reveal delay (`ProDockView`, `ProDockItemView`).
-- **One-Click Native Dock Import:** Automatically imports your pinned apps and folders from `~/Library/Preferences/com.apple.dock.plist` on first launch or anytime from **Settings → Pro Dock**.
-- **Live Previews & Context Menus:** Hovering any running app in the Pro Dock triggers DockDoor's live window preview panel. Right-click any icon for **Show / Open**, **Keep in Dock / Remove from Dock**, **Show in Finder**, **Quit**, and **Force Quit**.
+- **One-Click Native Dock Import:** Automatically imports your pinned apps and folders from `~/Library/Preferences/com.apple.dock.plist` on first launch or anytime from **Settings → Custom Dock**.
+- **Live Previews & Context Menus:** Hovering any running app in the Custom Dock triggers DockDoor's live window preview panel. Right-click any icon for **Show / Open**, **Keep in Dock / Remove from Dock**, **Show in Finder**, **Quit**, and **Force Quit**.
 
 ### Pinned Folders, File Tray & Trash
 
-- **Pinned Folders:** Pin frequently used folders to your Pro Dock and click them for a scrollable content popover or quick **Open in Finder**.
-- **Persistent File Tray:** Drag and drop any file or folder onto the Pro Dock to keep it in the **File Tray** across restarts, with click-to-open, reveal-in-Finder, and individual/bulk removal.
+- **Pinned Folders:** Pin frequently used folders to your Custom Dock and click them for a scrollable content popover or quick **Open in Finder**.
+- **Persistent File Tray:** Drag and drop any file or folder onto the Custom Dock to keep it in the **File Tray** across restarts, with click-to-open, reveal-in-Finder, and individual/bulk removal.
 - **Trash Integration:** Live empty/full Trash icon with click-to-open and right-click **Empty Trash…**.
 
 ### Built-in Interactive Dock Widgets
 
-Configure up to 8 native widgets at the **Start** or **End** of your Pro Dock (`ProDockWidgetsView`, `ProDockTelemetry`):
+Configure up to 8 native widgets at the **Start** or **End** of your Custom Dock (`ProDockWidgetsView`, `ProDockTelemetry`):
 
 | Widget | Description |
 | :--- | :--- |
@@ -156,7 +156,7 @@ codesign --force --deep --sign - /Applications/DockDoor.app
 open /Applications/DockDoor.app
 ```
 
-Then open **Settings → Pro Dock** and toggle **Enable Custom Pro Dock**.
+Then open **Settings → Custom Dock** and toggle **Enable Custom Dock**.
 
 ---
 
@@ -171,6 +171,6 @@ Then open **Settings → Pro Dock** and toggle **Enable Custom Pro Dock**.
 ## License
 
 Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE) for details.
-Based on [ejbills/DockDoor](https://github.com/ejbills/DockDoor).
+Based on [ejbills/DockDoor](https://github.com/ejbills/DockDoor). Please consider supporting the original author at [dockdoor.net](https://dockdoor.net).
 
 <p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
