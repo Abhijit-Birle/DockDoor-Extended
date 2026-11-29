@@ -1,10 +1,12 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 <img src="Assets/Assets.xcassets/AppIcon.appiconset/AppIcon-iOS-Default-512x512@1x.png" alt="DockDoor Extended Logo" width="112"/>
 
 # DockDoor Extended
 
-**A custom multi-display macOS Dock with live window previews, built-in widgets, and AppSense profiles**
+**A custom multi-display macOS Dock with live window previews, built-in widgets, auto-switching profiles, and a persistent file tray**
 
 <a href="https://github.com/Abhijit-Birle/DockDoor-Extended">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1200&color=4F8EF7&center=true&vCenter=true&width=540&lines=Multi-display+Custom+Dock+with+magnification;8+interactive+widgets+right+in+your+Dock;AppSense+profiles+that+switch+by+active+app;Live+window+previews+%26+Alt%2BTab+switcher" alt="Typing animation" />
@@ -18,22 +20,37 @@
 ![macOS](https://img.shields.io/badge/macOS-13%2B-2D2D2D?style=for-the-badge&logo=apple&logoColor=white)
 
 <p>
-  <a href="#-why-i-built-this">Why</a> ·
+  <a href="#whats-different-from-upstream">Compare</a> ·
   <a href="#-highlights">Highlights</a> ·
   <a href="#-screenshots">Screenshots</a> ·
-  <a href="#-everything-inside">Everything inside</a> ·
-  <a href="#-run-it">Run it</a>
+  <a href="#-everything-inside">Features</a> ·
+  <a href="#-install--build">Install</a> ·
+  <a href="#-permissions--privacy">Privacy</a> ·
+  <a href="#-architecture">Architecture</a>
 </p>
 
 </div>
 
+> [!NOTE]
+> **DockDoor Extended** is an independent, open-source fork of [ejbills/DockDoor](https://github.com/ejbills/DockDoor), licensed under **GPL-3.0**. It is not affiliated with, endorsed by, or derived from the closed-source [DockDoor Pro](https://pro.dockdoor.net/) app. All extended features are written from scratch.
+
 ---
 
-## 👋 Why I built this
+## What's different from upstream
 
-I wanted a customizable multi-display Dock with built-in widgets, a persistent file tray, and workflow profiles—combined with DockDoor's live window previews and `Alt+Tab` switcher—all in one open-source Swift/AppKit app.
+| Feature | DockDoor (upstream) | DockDoor Extended |
+| :--- | :---: | :---: |
+| Live window previews on Dock hover | ✅ | ✅ |
+| `Alt+Tab` switcher, `Cmd+Tab` overlay | ✅ | ✅ |
+| Folder Pop, music controls, window gestures | ✅ | ✅ |
+| Custom Dock replacement | ❌ | ✅ |
+| Multi-display, per-display edge placement (`Bottom` / `Left` / `Right`) | ❌ | ✅ |
+| Persistent File Tray, pinned folders, Trash | ❌ | ✅ |
+| Built-in Dock widgets (up to 8) | ❌ | ✅ |
+| Profiles with app-based auto-switching (**AppSense**) | ❌ | ✅ |
+| Live CPU / memory stats in window previews | ❌ | ✅ |
 
-> 🛠️ Independent GPL-3.0 fork of [ejbills/DockDoor](https://github.com/ejbills/DockDoor). Not affiliated with or derived from the official closed-source [DockDoor Pro](https://pro.dockdoor.net) app.
+---
 
 ## ✨ Highlights
 
@@ -41,7 +58,7 @@ I wanted a customizable multi-display Dock with built-in widgets, a persistent f
   <tr>
     <td width="50%" valign="top">
       <h3>🖥️ Multi-Display Custom Dock</h3>
-      Run a custom Dock on all displays, primary only, or per-display edges (Bottom, Left, Right) with cosine hover magnification, auto-hide, and one-click native Dock import.
+      Run a custom Dock on all displays, primary only, or per-display edges (Bottom, Left, Right) with cosine hover magnification (<code>1.1×–2.2×</code>), auto-hide, and one-click native Dock import.
     </td>
     <td width="50%" valign="top">
       <h3>🧩 8 Built-in Dock Widgets</h3>
@@ -59,6 +76,8 @@ I wanted a customizable multi-display Dock with built-in widgets, a persistent f
     </td>
   </tr>
 </table>
+
+---
 
 ## 📸 Screenshots
 
@@ -94,6 +113,8 @@ I wanted a customizable multi-display Dock with built-in widgets, a persistent f
 
 </details>
 
+---
+
 ## 📦 Everything inside
 
 <details>
@@ -109,31 +130,78 @@ I wanted a customizable multi-display Dock with built-in widgets, a persistent f
 <details>
 <summary><b>Built-in Interactive Widgets</b></summary>
 
-- **Clock &amp; Day Progress:** live time, date, and day-progress bar
-- **CPU &amp; Memory:** real-time Mach system CPU &amp; memory pressure + Activity Monitor shortcut
-- **Battery:** live charge percentage and charging state via `IOKit`
-- **Now Playing:** current track &amp; playback controls via `MediaRemoteService`
-- **Next Event:** upcoming EventKit calendar event in the next 12 hours
-- **Pomodoro Timer:** 25-minute focus / 5-minute break timer
-- **Quick Notes:** persistent scratchpad saved in `UserDefaults`
-- **Clipboard History:** in-memory history of up to 20 recent text clips (cleared on quit)
+| Widget | What it does |
+| :--- | :--- |
+| **Clock & Day Progress** | Time/date tile with a day-progress popover |
+| **CPU & Memory** | Live usage via Mach APIs, with an Activity Monitor shortcut |
+| **Battery** | Percentage and charging state via `IOKit` |
+| **Now Playing** | Track info with play/pause, previous, next (`MediaRemoteService`) |
+| **Next Event** | Upcoming calendar event in the next 12 hours (`EventKit`) |
+| **Pomodoro Timer** | 25-minute focus / 5-minute break timer |
+| **Quick Notes** | Scratchpad popover that persists across restarts |
+| **Clipboard History** | Last 20 copied text clips, one-click re-copy (in memory only) |
+
 </details>
 
 <details>
 <summary><b>AppSense, Preview Stats &amp; Core DockDoor</b></summary>
 
-- **AppSense Profiles:** auto-switch Dock layouts when trigger apps become active
+- **AppSense Profiles:** auto-switch Dock layouts when trigger apps become active, or switch from the Dock's profile chip
 - **Preview Process Stats:** live CPU % and resident memory (MB) badge in window preview headers
 - **Core DockDoor:** live window previews, `Alt+Tab` switcher, `Cmd+Tab` window overlay, trackpad gestures, and AppleScript/CLI support
 </details>
 
-<details>
-<summary><b>Permissions &amp; Privacy</b></summary>
+---
 
-- **Accessibility:** required for window discovery, switching, and window actions
-- **Screen Recording (Optional):** required only for live/image window thumbnails; without it, DockDoor uses **Compact Mode (Titles Only)**
-- **Zero Tracking:** no analytics, telemetry, or crash-reporting SDKs; all stats and clipboard history stay local on your Mac
-</details>
+## 🚀 Install & Build
+
+> [!IMPORTANT]
+> Prebuilt releases are not published yet. For now, build from source using Xcode or the CLI below.
+
+### Requirements
+- **macOS 13.0+** to run
+- **Xcode 27+** (macOS 27+ SDK) to build from source
+
+### Option 1 — Xcode
+1. Open `DockDoor.xcodeproj`.
+2. Select the **DockDoor** scheme and press **Cmd + R**.
+
+### Option 2 — Build & Install Release via CLI
+```bash
+xcodebuild -project DockDoor.xcodeproj -scheme DockDoor -configuration Release \
+  -derivedDataPath /tmp/DockDoorDerivedData \
+  CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build
+
+rm -rf /Applications/DockDoor.app
+ditto /tmp/DockDoorDerivedData/Build/Products/Release/DockDoor.app /Applications/DockDoor.app
+codesign --force --deep --sign - /Applications/DockDoor.app
+open /Applications/DockDoor.app
+```
+
+Then grant **Accessibility** permission, open **Settings → Custom Dock**, and toggle **Enable Custom Dock**.
+
+---
+
+## 🔐 Permissions & Privacy
+
+| Permission | Required | Used for |
+| :--- | :--- | :--- |
+| **Accessibility** | Yes | Window discovery, switching, and window management |
+| **Screen Recording** | Optional | Live thumbnail previews. Without it, DockDoor runs in **Compact Mode (titles only)** |
+
+**Zero tracking.** No analytics, telemetry, or crash-reporting SDKs. Process metrics, profile auto-switching, and clipboard history stay 100% on your Mac.
+
+---
+
+## 🏗️ Architecture
+
+| Area | Key types |
+| :--- | :--- |
+| Dock windows and layout | `ProDockCoordinator`, `ProDockPanel` |
+| Dock UI | `ProDockView`, `ProDockItemView` |
+| Widgets and telemetry | `ProDockWidgetsView`, `ProDockTelemetry` |
+| Now Playing | `MediaRemoteService` |
+| Process stats | `ProcessStatsSampler` |
 
 ## 🧰 Built with
 
@@ -142,26 +210,17 @@ I wanted a customizable multi-display Dock with built-in widgets, a persistent f
 ![AppKit](https://img.shields.io/badge/AppKit-000000?style=flat-square&logo=apple&logoColor=white)
 ![Xcode](https://img.shields.io/badge/Xcode-007ACC?style=flat-square&logo=xcode&logoColor=white)
 
-## 🚀 Run it
+## 🗺️ Roadmap
 
-### Option 1 — Xcode
-1. Open `DockDoor.xcodeproj` in **Xcode 27+** on macOS.
-2. Select the **DockDoor** scheme and press **Cmd + R**.
+- [ ] Prebuilt, notarized releases
+- [ ] Homebrew cask
+- [ ] Real screenshots / demo GIFs of the Custom Dock & widgets
+- [ ] Custom app icon to separate cleanly from upstream branding
 
-### Option 2 — Build & Install Release via CLI
-```bash
-xcodebuild -project DockDoor.xcodeproj -scheme DockDoor -configuration Release -derivedDataPath /tmp/DockDoorDerivedData CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build
-rm -rf /Applications/DockDoor.app
-ditto /tmp/DockDoorDerivedData/Build/Products/Release/DockDoor.app /Applications/DockDoor.app
-codesign --force --deep --sign - /Applications/DockDoor.app
-open /Applications/DockDoor.app
-```
+## 🙏 Credits & License
 
-Then open **Settings → Custom Dock** and toggle **Enable Custom Dock**.
+Built on [DockDoor](https://github.com/ejbills/DockDoor) by [ejbills](https://github.com/ejbills) and its contributors. Please consider supporting the original author at [dockdoor.net](https://dockdoor.net/).
 
----
+Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE) for details.
 
-## 📄 License
-
-Licensed under **GNU GPL v3.0** — see [LICENSE](LICENSE).
-Based on [ejbills/DockDoor](https://github.com/ejbills/DockDoor).
+<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
