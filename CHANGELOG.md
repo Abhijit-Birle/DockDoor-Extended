@@ -38,6 +38,17 @@
 </style>
 <div class="donation-link" target="_blank">☕ Support kepler.cafe at https://dockdoor.net/donate</div>
 
+<a id="dockdoor-extended"></a>
+# DockDoor-Extended (Community Fork) - 2026-11-29
+
+## ✨ Fork Additions
+- Added Custom Multi-Display Dock (`Bottom`, `Left`, `Right` per display, hover magnification, auto-hide, native Dock plist importer)
+- Added Pinned Folders popover, Persistent File Tray (drag-and-drop), and Trash integration
+- Added 8 built-in interactive Dock widgets (Clock, CPU & Memory, Battery, Now Playing, Next Event, Pomodoro, Quick Notes, Clipboard History)
+- Added AppSense automatic Dock profile switching
+- Added live per-process CPU % and memory (MB) badge in window preview headers
+- Decoupled bundle identifier (`com.abhijitbirle.DockDoorExtended`), disabled upstream Sparkle feed (`SUFeedURL`), and removed upstream website/marketing files
+
 <a id="1.42.5"></a>
 # [Release 1.42.5](https://github.com/ejbills/DockDoor/releases/tag/1.42.5) - 2026-11-18
 
