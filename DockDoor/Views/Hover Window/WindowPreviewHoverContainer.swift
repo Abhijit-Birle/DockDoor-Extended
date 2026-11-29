@@ -441,6 +441,11 @@ struct WindowPreviewHoverContainer: View {
                             if showName {
                                 hoverTitleLabelView(labelSize: labelSize)
                             }
+                            if Defaults[.proDockShowPreviewProcessStats], !mockPreviewActive,
+                               let pid = previewStateCoordinator.windows.first?.app.processIdentifier
+                            {
+                                ProProcessStatsBadge(pid: pid)
+                            }
                         }
                         .contentShape(Rectangle())
 
@@ -477,6 +482,11 @@ struct WindowPreviewHoverContainer: View {
                             if showName {
                                 hoverTitleLabelView(labelSize: labelSize)
                             }
+                            if Defaults[.proDockShowPreviewProcessStats], !mockPreviewActive,
+                               let pid = previewStateCoordinator.windows.first?.app.processIdentifier
+                            {
+                                ProProcessStatsBadge(pid: pid)
+                            }
                         }
                         .contentShape(Rectangle())
 
@@ -510,6 +520,11 @@ struct WindowPreviewHoverContainer: View {
                             }
                             if showName {
                                 hoverTitleLabelView(labelSize: labelSize)
+                            }
+                            if Defaults[.proDockShowPreviewProcessStats], !mockPreviewActive,
+                               let pid = previewStateCoordinator.windows.first?.app.processIdentifier
+                            {
+                                ProProcessStatsBadge(pid: pid)
                             }
                         }
                         .contentShape(Rectangle())
@@ -1291,5 +1306,27 @@ struct WindowPreviewHoverContainer: View {
             }
         }
         .frame(minWidth: previewWidth, maxWidth: previewWidth, minHeight: 120)
+    }
+}
+
+private struct ProProcessStatsBadge: View {
+    let pid: pid_t
+    @State private var stats: ProcessResourceStats?
+
+    var body: some View {
+        Group {
+            if let stats {
+                Text(stats.formattedSummary)
+                    .font(.system(size: 10, weight: .medium, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(Color.primary.opacity(0.08)))
+            }
+        }
+        .onAppear {
+            stats = ProcessStatsSampler.sample(pid: pid)
+        }
     }
 }

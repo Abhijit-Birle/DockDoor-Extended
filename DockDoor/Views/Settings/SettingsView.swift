@@ -273,6 +273,7 @@ struct SettingsView: View {
         switch tab {
         case .general: MainSettingsView()
         case .dockPreviews: DockPreviewsSettingsView()
+        case .proDock: ProDockSettingsView()
         case .windowSwitcher: WindowSwitcherBehaviorSettingsView()
         case .gestures: GesturesSettingsView()
         case .keybinds: KeybindsSettingsView()

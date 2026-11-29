@@ -13,6 +13,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var windowGestureController: WindowGestureController?
     private var activeAppIndicator: ActiveAppIndicatorCoordinator?
     private var dockLocker: DockLocker?
+    private var proDockCoordinator: ProDockCoordinator?
     private var statusBarItem: NSStatusItem?
     private let windowActionsMenu = WindowActionsMenuController()
     private var updaterController: SPUStandardUpdaterController
@@ -105,6 +106,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             if Defaults[.enableDockLocking] {
                 dockLocker = DockLocker()
             }
+
+            proDockCoordinator = ProDockCoordinator(previewCoordinator: currentPreviewCoordinator)
 
             if updater.automaticallyChecksForUpdates {
                 print("AppDelegate: Automatic updates enabled, checking in background.")

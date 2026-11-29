@@ -3,6 +3,7 @@ import SwiftUI
 enum SettingsTab: String, CaseIterable, Identifiable {
     case general = "General"
     case dockPreviews = "DockPreviews"
+    case proDock = "ProDock"
     case windowSwitcher = "WindowSwitcher"
     case cmdTab = "CmdTab"
     case gestures = "Gestures"
@@ -39,6 +40,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: String(localized: "General", comment: "Settings tab title")
         case .dockPreviews: String(localized: "Dock Previews", comment: "Settings tab title")
+        case .proDock: String(localized: "Pro Dock", comment: "Settings tab title")
         case .windowSwitcher: String(localized: "Window Switcher", comment: "Settings tab title")
         case .gestures: String(localized: "Gestures", comment: "Settings tab title")
         case .keybinds: String(localized: "Keybinds", comment: "Settings tab title")
@@ -55,6 +57,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: String(localized: "Support links, startup, menu bar and backups", comment: "Settings tab subtitle")
         case .dockPreviews: String(localized: "Previews shown when hovering the Dock", comment: "Settings tab subtitle")
+        case .proDock: String(localized: "Custom multi-display Dock with magnification and file tray", comment: "Settings tab subtitle")
         case .windowSwitcher: String(localized: "Keyboard-driven window switching", comment: "Settings tab subtitle")
         case .gestures: String(localized: "Trackpad, scroll and mouse actions", comment: "Settings tab subtitle")
         case .keybinds: String(localized: "Switcher shortcuts and keyboard actions on previews", comment: "Settings tab subtitle")
@@ -71,6 +74,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: "gearshape.fill"
         case .dockPreviews: "dock.rectangle"
+        case .proDock: "dock.arrow.down.rectangle"
         case .windowSwitcher: "uiwindow.split.2x1"
         case .gestures: "hand.draw.fill"
         case .keybinds: "keyboard"
@@ -86,7 +90,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     var section: Section? {
         switch self {
         case .general: nil
-        case .dockPreviews, .windowSwitcher, .cmdTab, .gestures, .keybinds: .features
+        case .dockPreviews, .proDock, .windowSwitcher, .cmdTab, .gestures, .keybinds: .features
         case .appearance, .filters, .widgets: .customization
         case .advanced, .support: .system
         }

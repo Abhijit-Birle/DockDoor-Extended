@@ -1,9 +1,159 @@
 import Foundation
 
 enum SettingsSearchCatalog {
-    static let items: [SettingsSearchItem] = generalItems + dockPreviewItems + windowSwitcherItems
+    static let items: [SettingsSearchItem] = generalItems + dockPreviewItems + proDockItems + windowSwitcherItems
         + gestureItems + cmdTabItems + dockLockingItems + appearanceItems + glassItems + keybindItems + filtersItems
         + widgetItems + pinningItems + advancedItems + supportItems
+
+    // MARK: - Pro Dock
+
+    private static let proDockItems: [SettingsSearchItem] = [
+        SettingsSearchItem(
+            id: "proDock.enable",
+            title: String(localized: "Enable Custom Pro Dock"),
+            description: String(localized: "Displays a customizable multi-display Dock with ProMotion magnification, pinned folders, and a persistent file tray."),
+            keywords: ["pro", "dock", "custom", "replacement", "enable"],
+            tab: "ProDock",
+            section: String(localized: "Pro Custom Dock"),
+            icon: "dock.arrow.down.rectangle"
+        ),
+        SettingsSearchItem(
+            id: "proDock.displayMode",
+            title: String(localized: "Display Mode"),
+            keywords: ["display", "monitor", "multi", "screen", "all", "primary"],
+            tab: "ProDock",
+            section: String(localized: "Displays & Position"),
+            icon: "display.2"
+        ),
+        SettingsSearchItem(
+            id: "proDock.edge",
+            title: String(localized: "Screen Edge"),
+            keywords: ["edge", "position", "bottom", "left", "right"],
+            tab: "ProDock",
+            section: String(localized: "Displays & Position"),
+            icon: "rectangle.bottomthird.inset.filled"
+        ),
+        SettingsSearchItem(
+            id: "proDock.iconSize",
+            title: String(localized: "Icon Size"),
+            keywords: ["size", "icon", "scale", "dock"],
+            tab: "ProDock",
+            section: String(localized: "Appearance & Magnification"),
+            icon: "square.resize"
+        ),
+        SettingsSearchItem(
+            id: "proDock.magnification",
+            title: String(localized: "Enable Magnification"),
+            keywords: ["magnification", "zoom", "hover", "promotion"],
+            tab: "ProDock",
+            section: String(localized: "Appearance & Magnification"),
+            icon: "magnifyingglass"
+        ),
+        SettingsSearchItem(
+            id: "proDock.magnificationScale",
+            title: String(localized: "Magnification Scale"),
+            keywords: ["magnification", "scale", "zoom", "factor"],
+            tab: "ProDock",
+            section: String(localized: "Appearance & Magnification"),
+            icon: "plus.magnifyingglass"
+        ),
+        SettingsSearchItem(
+            id: "proDock.cornerRadius",
+            title: String(localized: "Corner Radius"),
+            keywords: ["corner", "radius", "round", "capsule"],
+            tab: "ProDock",
+            section: String(localized: "Appearance & Magnification"),
+            icon: "rectangle.roundedtop"
+        ),
+        SettingsSearchItem(
+            id: "proDock.autoHide",
+            title: String(localized: "Automatically hide and show the Pro Dock"),
+            keywords: ["autohide", "auto", "hide", "reveal"],
+            tab: "ProDock",
+            section: String(localized: "Behavior"),
+            icon: "eye.slash"
+        ),
+        SettingsSearchItem(
+            id: "proDock.autoHideDelay",
+            title: String(localized: "Auto-hide Delay"),
+            keywords: ["autohide", "delay", "timing"],
+            tab: "ProDock",
+            section: String(localized: "Behavior"),
+            icon: "timer"
+        ),
+        SettingsSearchItem(
+            id: "proDock.runningIndicator",
+            title: String(localized: "Show running app indicators"),
+            keywords: ["dot", "indicator", "running", "active"],
+            tab: "ProDock",
+            section: String(localized: "Behavior"),
+            icon: "circle.fill"
+        ),
+        SettingsSearchItem(
+            id: "proDock.unpinnedRunning",
+            title: String(localized: "Show unpinned running apps"),
+            keywords: ["unpinned", "running", "apps"],
+            tab: "ProDock",
+            section: String(localized: "Behavior"),
+            icon: "app.badge"
+        ),
+        SettingsSearchItem(
+            id: "proDock.fileTray",
+            title: String(localized: "Show persistent File Tray"),
+            keywords: ["file", "tray", "drop", "drag", "persistent"],
+            tab: "ProDock",
+            section: String(localized: "Behavior"),
+            icon: "tray.full.fill"
+        ),
+        SettingsSearchItem(
+            id: "proDock.showTrash",
+            title: String(localized: "Show Trash in Pro Dock"),
+            keywords: ["trash", "bin"],
+            tab: "ProDock",
+            section: String(localized: "Behavior"),
+            icon: "trash"
+        ),
+        SettingsSearchItem(
+            id: "proDock.importNativeDock",
+            title: String(localized: "Import Apps & Folders from macOS Dock"),
+            keywords: ["import", "migrate", "native", "plist", "dock"],
+            tab: "ProDock",
+            section: String(localized: "Pinned Apps, Folders & File Tray"),
+            icon: "square.and.arrow.down"
+        ),
+        SettingsSearchItem(
+            id: "proDock.widgetPlacement",
+            title: String(localized: "Widget Placement"),
+            keywords: ["widget", "clock", "pomodoro", "clipboard", "placement"],
+            tab: "ProDock",
+            section: String(localized: "Dock Widgets"),
+            icon: "square.grid.2x2"
+        ),
+        SettingsSearchItem(
+            id: "proDock.appSense",
+            title: String(localized: "Enable AppSense automatic profile switching"),
+            keywords: ["appsense", "profile", "auto", "switch", "workflow"],
+            tab: "ProDock",
+            section: String(localized: "Profiles & AppSense"),
+            icon: "sparkles.rectangle.stack"
+        ),
+        SettingsSearchItem(
+            id: "proDock.activeProfile",
+            title: String(localized: "Active Profile"),
+            keywords: ["profile", "workspace", "dock"],
+            tab: "ProDock",
+            section: String(localized: "Profiles & AppSense"),
+            icon: "person.crop.rectangle.stack"
+        ),
+        SettingsSearchItem(
+            id: "proDock.previewProcessStats",
+            title: String(localized: "Show live CPU & memory usage in preview header"),
+            keywords: ["cpu", "memory", "ram", "stats", "process", "preview"],
+            tab: "ProDock",
+            section: String(localized: "Window Preview Enhancements"),
+            icon: "cpu"
+        ),
+    ]
 
     // MARK: - General
 

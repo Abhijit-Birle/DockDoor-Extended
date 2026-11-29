@@ -2,174 +2,175 @@
 
 <div align="center">
 
-<img src="Assets/Assets.xcassets/AppIcon.appiconset/AppIcon-iOS-Default-512x512@1x.png" alt="DockDoor Logo" width="128"/>
+<img src="Assets/Assets.xcassets/AppIcon.appiconset/AppIcon-iOS-Default-512x512@1x.png" alt="DockDoor Pro Logo" width="128"/>
 
 </div>
 
-<h1 align="center">DockDoor</h1>
+<h1 align="center">DockDoor Pro</h1>
 
 <div align="center">
 
-<p>
-  <a href="https://github.com/ejbills/DockDoor/releases/latest/download/DockDoor.dmg">
-    <img src="https://img.shields.io/github/downloads/ejbills/DockDoor/latest/total?style=flat&label=Downloads%20%40latest&labelColor=444&logo=hack-the-box&logoColor=white&cacheSeconds=600" alt="Latest downloads">
-  </a>
-  <a href="https://github.com/ejbills/DockDoor/releases">
-    <img src="https://img.shields.io/github/downloads/ejbills/DockDoor/total?label=Total%20Downloads" alt="Total downloads">
-  </a>
-</p>
+![Swift](https://img.shields.io/badge/Swift-5.10-FA7343?style=for-the-badge&logo=swift&logoColor=white)
+![Xcode](https://img.shields.io/badge/Xcode-27%2B-007ACC?style=for-the-badge&logo=Xcode&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-13%2B-000000?style=for-the-badge&logo=apple&logoColor=white)
+![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
 
-![Swift](https://img.shields.io/badge/Swift-FA7343?style=for-the-badge&logo=swift&logoColor=white)
-![XCode](https://img.shields.io/badge/Xcode-007ACC?style=for-the-badge&logo=Xcode&logoColor=white)
-![Git](https://img.shields.io/badge/GIT-E44C30?style=for-the-badge&logo=git&logoColor=white)
-![MacOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=apple&logoColor=white)
+**Custom multi-display macOS Dock replacement with live window previews, interactive widgets, AppSense profiles, and a persistent file tray.**
 
-**Every window, one hover away.**
-
-Live window previews, Alt+Tab switching and keyboard controls for the Dock you already have.
+*Built on top of the open-source [ejbills/DockDoor](https://github.com/ejbills/DockDoor) project.*
 
 </div>
 
-![DockDoor showing four Chrome windows as live previews above the Dock](resources/web/previews-poster.webp)
+<br/>
+
+![DockDoor Pro Custom Dock and Live Window Previews](resources/pro/scene-previews.webp)
+
+---
 
 ## Table of Contents
 
-  <ol>
-    <li><a href="#about-the-project">About The Project</a></li>
-    <li><a href="#install">Install</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#privacy">Privacy</a></li>
-    <li><a href="#dockdoor-pro">DockDoor Pro</a></li>
-    <li><a href="#works-with-dockdoor">Works with DockDoor</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-  </ol>
+1. [Pro Features](#pro-features)
+   - [Custom Multi-Display Dock](#custom-multi-display-dock)
+   - [Pinned Folders, File Tray & Trash](#pinned-folders-file-tray--trash)
+   - [Built-in Interactive Dock Widgets](#built-in-interactive-dock-widgets)
+   - [AppSense & Custom Profiles](#appsense--custom-profiles)
+   - [Window Preview Process Stats](#window-preview-process-stats)
+2. [Core DockDoor Features](#core-dockdoor-features)
+   - [Live Window Previews](#live-window-previews)
+   - [Alt+Tab Window Switcher](#alttab-window-switcher)
+   - [Command-Tab Overlay](#command-tab-overlay)
+   - [Folder Pop, Music Controls & Gestures](#folder-pop-music-controls--gestures)
+3. [Build & Install](#build--install)
+4. [Permissions & Privacy](#permissions--privacy)
+5. [License](#license)
 
-## About The Project
+---
 
-**DockDoor** brings window previews to the macOS Dock, the way Windows and Linux have had them for years. Hover an app in the Dock to see all of its open windows as live thumbnails, then click one to switch to it, or close, minimize and quit it right from the preview.
+## Pro Features
 
-It doesn't replace the Dock. DockDoor is a small native app that runs from the menu bar and adds to the Dock that ships with macOS, in Liquid Glass on macOS 26 and later.
+### Custom Multi-Display Dock
 
-See it in motion at **[dockdoor.net](https://dockdoor.net)**.
+![DockDoor Pro Spring Magnification](resources/web/pro-magnify-poster.webp)
+
+- **Multi-Display & Per-Display Edge Control:** Run the Pro Dock on **All Displays**, **Primary Display Only**, or configure **Custom per Display** with independent **Bottom**, **Left**, or **Right** screen-edge placement (`ProDockCoordinator`, `ProDockPanel`).
+- **Smooth Magnification & Styling:** Adjustable icon size (`32–96 pt`), cosine-curve hover magnification (`1.1×–2.2×`), corner radius, running/active app indicators, and auto-hide with configurable reveal delay (`ProDockView`, `ProDockItemView`).
+- **One-Click Native Dock Import:** Automatically imports your pinned apps and folders from `~/Library/Preferences/com.apple.dock.plist` on first launch or anytime from **Settings → Pro Dock**.
+- **Live Previews & Context Menus:** Hovering any running app in the Pro Dock triggers DockDoor's live window preview panel. Right-click any icon for **Show / Open**, **Keep in Dock / Remove from Dock**, **Show in Finder**, **Quit**, and **Force Quit**.
+
+### Pinned Folders, File Tray & Trash
+
+- **Pinned Folders:** Pin frequently used folders to your Pro Dock and click them for a scrollable content popover or quick **Open in Finder**.
+- **Persistent File Tray:** Drag and drop any file or folder onto the Pro Dock to keep it in the **File Tray** across restarts, with click-to-open, reveal-in-Finder, and individual/bulk removal.
+- **Trash Integration:** Live empty/full Trash icon with click-to-open and right-click **Empty Trash…**.
+
+### Built-in Interactive Dock Widgets
+
+Configure up to 8 native widgets at the **Start** or **End** of your Pro Dock (`ProDockWidgetsView`, `ProDockTelemetry`):
+
+| Widget | Description |
+| :--- | :--- |
+| **Clock & Day Progress** | Live time/date tile with a day-progress percentage popover |
+| **CPU & Memory** | Real-time system CPU and memory usage via Mach APIs + Activity Monitor shortcut |
+| **Battery** | Live battery percentage and charging indicator via `IOKit` |
+| **Now Playing** | Current track info with play/pause, previous, and next controls (`MediaRemoteService`) |
+| **Next Event** | Upcoming EventKit calendar event in the next 12 hours |
+| **Pomodoro Timer** | Interactive 25-minute focus / 5-minute break timer |
+| **Quick Notes** | Persistent scratchpad popover saved across restarts |
+| **Clipboard History** | In-memory history of up to 20 recent copied text clips with one-click re-copy |
+
+### AppSense & Custom Profiles
+
+- **Custom Profiles:** Save multiple Dock layouts (pinned apps, pinned folders, and enabled widgets) for different workflows (e.g., *Coding*, *Design*, *Media*).
+- **AppSense Auto-Switching:** Assign trigger applications to any profile so the Pro Dock automatically switches when a matching app becomes active.
+- **Quick Switcher:** Switch profiles anytime from the profile chip on the Pro Dock or in **Settings → Pro Dock**.
+
+### Window Preview Process Stats
+
+- Displays real-time **CPU %** and **resident memory (MB)** for the hovered application directly in DockDoor's window preview header (`ProcessStatsSampler`).
 
 <p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
 
-## Install
+---
 
-- **[Download DockDoor.dmg](https://github.com/ejbills/DockDoor/releases/latest/download/DockDoor.dmg)**
-- Or with Homebrew: `brew install --cask dockdoor`
+## Core DockDoor Features
 
-Free for macOS 13 Ventura and later, on Apple silicon and Intel. Notarized by Apple, and it keeps itself up to date.
+### Live Window Previews
 
-Only download DockDoor from [dockdoor.net](https://dockdoor.net) or this repository's [releases](https://github.com/ejbills/DockDoor/releases).
+![DockDoor showing live window previews above the Dock](resources/web/previews-poster.webp)
 
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## Features
-
-### Dock previews
-
-Hover any app in the Dock to see its windows, including ones on other desktops, other displays, and minimized or hidden ones. Each preview has close, minimize, full screen and quit buttons, and a middle-click closes a window without switching to it.
+Hover any app in the Dock to see all of its open windows—including minimized, hidden, and cross-Space/display windows—with close, minimize, fullscreen, and quit controls.
 
 ![A Dock preview with window controls above each thumbnail](resources/web/layout-default.webp)
 
-### Alt+Tab for every window
+### Alt+Tab Window Switcher
 
-Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd> to see every open window, not just every app. Press <kbd>Tab</kbd> to move through them and release to switch. Type to search, or change the shortcut in Settings.
+Hold <kbd>⌥</kbd> + <kbd>Tab</kbd> to browse every open window across apps with live previews and type-to-search filtering.
 
 ![The window switcher showing four windows](resources/web/switcher.webp)
 
-### Command-Tab, with windows
+### Command-Tab Overlay
 
-While you hold <kbd>⌘</kbd> and <kbd>Tab</kbd>, DockDoor shows the highlighted app's windows above the built-in app switcher, so you can pick a specific window.
+Hold <kbd>⌘</kbd> + <kbd>Tab</kbd> to see the highlighted app's open windows above the native app switcher.
 
 ![Command-Tab with window previews above it](resources/web/cmd-tab.webp)
 
-### Folders, widgets and more
+### Folder Pop, Music Controls & Gestures
 
 <table>
   <tr>
-    <td width="50%"><img src="resources/web/folder-pop.webp" alt="A Dock folder opened as a sortable list of files"><br><b>Folder Pop</b><br>Hover a folder in the Dock to see, sort and open what's inside.</td>
-    <td width="50%"><img src="resources/web/music-widget-poster.webp" alt="A music player shown when hovering an app that's playing audio"><br><b>Music controls</b><br>Hover an app that's playing audio for a player instead of thumbnails, with synced lyrics for Spotify and Apple Music.</td>
+    <td width="50%"><img src="resources/web/folder-pop.webp" alt="Folder Pop"><br><b>Folder Pop</b><br>Hover a folder in the Dock to browse, sort, and open its contents.</td>
+    <td width="50%"><img src="resources/web/music-widget-poster.webp" alt="Music controls"><br><b>Music Controls</b><br>Hover a playing media app for playback controls and synced lyrics.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="resources/web/compact-list.webp" alt="Four windows shown as a compact list of titles"><br><b>Compact list</b><br>Show an app's windows as a list of titles, all the time or once it has a lot of them.</td>
-    <td width="50%"><img src="resources/web/large-previews.webp" alt="Four large window previews in a two by two grid"><br><b>Large previews</b><br>Make thumbnails bigger to tell similar windows apart.</td>
+    <td width="50%"><img src="resources/web/compact-list.webp" alt="Compact list"><br><b>Compact Mode</b><br>Streamlined title-only window list when Screen Recording is off or preferred.</td>
+    <td width="50%"><img src="resources/web/window-gestures-poster.webp" alt="Window Gestures"><br><b>Window Gestures</b><br>Snap, minimize, and close windows with two-finger trackpad gestures.</td>
   </tr>
 </table>
 
-Plus:
-
-- **Gestures:** swipe two fingers on a preview to minimize or maximize a window, scroll on a Dock icon to show or hide an app, or shake a preview to minimize everything else.
-- **Quick quit:** hold <kbd>⌘</kbd> and right-click a Dock icon to quit the app, or add <kbd>⌥</kbd> to force quit.
-- **Calendar:** hover Calendar to see the rest of today's events.
-- **AppleScript and CLI:** control previews, the switcher and windows from scripts. See the [docs](https://dockdoor.net/docs).
-
-### Make it look like yours
-
-Choose Liquid Glass (macOS 26 and later), frosted or clear, and set the preview size, spacing, corners and where the window controls sit.
-
 <table>
   <tr>
-    <td width="50%"><img src="resources/web/layout-embedded.webp" alt="Dock preview with controls floating on each window"></td>
-    <td width="50%"><img src="resources/web/settings-appearance.webp" alt="DockDoor's Appearance settings"></td>
+    <td width="50%"><img src="resources/web/layout-embedded.webp" alt="Embedded preview layout"><br><b>Embedded Controls</b><br>Choose Liquid Glass (macOS 26+), frosted, or clear styles.</td>
+    <td width="50%"><img src="resources/web/settings-appearance.webp" alt="Appearance settings"><br><b>Appearance Settings</b><br>Customize thumbnail size, spacing, corner radius, and button layout.</td>
   </tr>
 </table>
 
 <p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
 
-## Privacy
+---
 
-Nothing leaves your Mac. DockDoor has no servers to send anything to: no analytics, no usage tracking and no crash reporters. Debug logs are written locally and go nowhere unless you export them yourself.
+## Build & Install
 
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
+### Requirements
+- **macOS 13.0+** (runtime minimum; **Xcode 27+** / **macOS 27+** SDK to build from source)
 
-## DockDoor Pro
+### Build from Xcode
+1. Open `DockDoor.xcodeproj` in Xcode.
+2. Select the **DockDoor** scheme and press **Cmd + R** to build and run.
 
-<a href="https://pro.dockdoor.net"><img src="resources/pro/scene-previews.webp" alt="DockDoor Pro"/></a>
+### Build & Install Release via CLI
+```bash
+xcodebuild -project DockDoor.xcodeproj -scheme DockDoor -configuration Release -derivedDataPath /tmp/DockDoorDerivedData CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build
+rm -rf /Applications/DockDoor.app
+ditto /tmp/DockDoorDerivedData/Build/Products/Release/DockDoor.app /Applications/DockDoor.app
+codesign --force --deep --sign - /Applications/DockDoor.app
+open /Applications/DockDoor.app
+```
 
-**DockDoor Free has no paywall and never will.** Every feature in this repo is free, forever.
+Then open **Settings → Pro Dock** and toggle **Enable Custom Pro Dock**.
 
-**[DockDoor Pro](https://pro.dockdoor.net)** is a separate paid app from the same developer. It replaces the macOS Dock with its own, and buying it is the best way to support DockDoor Free:
+---
 
-- Spring magnification at your display's full refresh rate
-- Folders that fan out, a drag-and-drop file tray with AirDrop, and right-click quick actions
-- Liquid Glass, frosted or clear materials, profiles, and a different Dock on every display
-- Its own window previews and a full Alt+Tab replacement
-- A widget marketplace with clock, weather, battery, now playing and community widgets
+## Permissions & Privacy
 
-$20 one-time for 3 Macs. No subscription, 14-day money-back guarantee. If you use Pro, you don't need DockDoor Free.
+- **Accessibility:** Required for window discovery, switching, and window management actions.
+- **Screen Recording (Optional):** Required only for live/image window thumbnail previews; without it, DockDoor runs in **Compact Mode (Titles Only)**.
+- **Zero Tracking:** No analytics, telemetry, or crash-reporting SDKs. All process metrics, AppSense detection, and Clipboard History stay 100% local on your Mac.
 
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## Works with DockDoor
-
-<a href="https://parall.app"><img src="resources/web/parall-icon.webp" alt="Parall" width="64" align="left"/></a>
-
-**[Parall](https://parall.app)** runs multiple independent instances of the same Mac app, each with its own name and Dock icon. DockDoor and DockDoor Pro recognize apps opened through Parall, so each instance gets its own previews. DockDoor is listed as developer-supported on [Parall's compatibility list](https://parall.app/compatibility/).
-
-<br clear="left"/>
-
-More at [dockdoor.net/works-with](https://dockdoor.net/works-with).
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
-
-## Contributing
-
-DockDoor is written almost entirely by one developer, with fixes, features and translations from the open-source community.
-
-- 📖 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request
-- ⭐ [Star it on GitHub](https://github.com/ejbills/DockDoor) to help other people find it
-- 🐛 [Report a bug or ask for a feature](https://github.com/ejbills/DockDoor/issues)
-- 🌍 [Translate it on Crowdin](https://crowdin.com/project/dockdoor)
-- 💬 [Join the Discord](https://discord.gg/TZeRs73hFb)
-- ❤️ [Support development](https://dockdoor.net/donate)
-
-<p align="right"><a href="#readme-top">Back to top ⬆️</a></p>
+---
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
+Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE) for details.
+Based on [ejbills/DockDoor](https://github.com/ejbills/DockDoor).
 
 <p align="right"><a href="#readme-top">Back to top ⬆️</a></p>

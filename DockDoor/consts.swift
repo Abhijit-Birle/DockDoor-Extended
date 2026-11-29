@@ -357,6 +357,33 @@ extension Defaults.Keys {
     static let alternateKeybindModifierFlags = Key<Int>("alternateKeybindModifierFlags", default: 0)
     static let alternateKeybindMode = Key<SwitcherInvocationMode>("alternateKeybindMode", default: .activeAppOnly)
     static let additionalAlternateKeybinds = Key<[AlternateKeybind]>("additionalAlternateKeybinds", default: [])
+
+    // MARK: - Pro Dock
+
+    static let enableProDock = Key<Bool>("enableProDock", default: false)
+    static let proDockDisplayMode = Key<ProDockDisplayMode>("proDockDisplayMode", default: .allDisplays)
+    static let proDockEdge = Key<ProDockEdge>("proDockEdge", default: .bottom)
+    static let proDockDisplayConfigs = Key<[ProDockDisplayConfig]>("proDockDisplayConfigs", default: [])
+    static let proDockIconSize = Key<CGFloat>("proDockIconSize", default: 52)
+    static let proDockMagnificationEnabled = Key<Bool>("proDockMagnificationEnabled", default: true)
+    static let proDockMagnificationScale = Key<CGFloat>("proDockMagnificationScale", default: 1.55)
+    static let proDockAutoHide = Key<Bool>("proDockAutoHide", default: false)
+    static let proDockAutoHideDelay = Key<CGFloat>("proDockAutoHideDelay", default: 0.45)
+    static let proDockShowRunningIndicator = Key<Bool>("proDockShowRunningIndicator", default: true)
+    static let proDockShowUnpinnedRunningApps = Key<Bool>("proDockShowUnpinnedRunningApps", default: true)
+    static let proDockShowTrash = Key<Bool>("proDockShowTrash", default: true)
+    static let proDockShowFileTray = Key<Bool>("proDockShowFileTray", default: true)
+    static let proDockCornerRadius = Key<CGFloat>("proDockCornerRadius", default: 22)
+    static let proDockPinnedApps = Key<[ProDockPinnedApp]>("proDockPinnedApps", default: [])
+    static let proDockPinnedFolders = Key<[ProDockPinnedFolder]>("proDockPinnedFolders", default: [])
+    static let proDockFileTrayItems = Key<[ProDockFileTrayItem]>("proDockFileTrayItems", default: [])
+    static let proDockProfiles = Key<[ProDockProfile]>("proDockProfiles", default: [])
+    static let proDockActiveProfileID = Key<UUID?>("proDockActiveProfileID", default: nil)
+    static let proDockAppSenseEnabled = Key<Bool>("proDockAppSenseEnabled", default: true)
+    static let proDockWidgetPlacement = Key<ProDockWidgetPlacement>("proDockWidgetPlacement", default: .trailing)
+    static let proDockEnabledWidgets = Key<[ProDockWidgetKind]>("proDockEnabledWidgets", default: [.clock, .systemStats, .pomodoro])
+    static let proDockQuickNotesText = Key<String>("proDockQuickNotesText", default: "")
+    static let proDockShowPreviewProcessStats = Key<Bool>("proDockShowPreviewProcessStats", default: true)
 }
 
 enum ActiveAppIndicatorStyle: String, CaseIterable, Defaults.Serializable {

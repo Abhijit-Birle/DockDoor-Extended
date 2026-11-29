@@ -179,6 +179,14 @@
 		BB7CA33D2C31F1B00012E303 /* WindowManipulationObservers.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7CA33C2C31F1B00012E303 /* WindowManipulationObservers.swift */; };
 		BB7CD3C92EE54DDC00412546 /* TrackpadGestureModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7CD3C82EE54DDC00412546 /* TrackpadGestureModifier.swift */; };
 		BB90A5ED2DFA13E000857722 /* CalendarInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB90A5EC2DFA13E000857722 /* CalendarInfo.swift */; };
+		75D3261202704867BB77CB20 /* ProDockModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F3421F3946460CA49A4B9B /* ProDockModels.swift */; };
+		CEF07F21728643918D51E99A /* ProDockSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 879CCA3A34454D2F9FF27AD9 /* ProDockSettingsView.swift */; };
+		E92003EEF3CE4ADF88B97D9E /* ProDockCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081AFC81A9C24ED092C0F0A0 /* ProDockCoordinator.swift */; };
+		1CBD924517E043449E8C8FE4 /* ProDockTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3691DFD644194885B16FF87B /* ProDockTelemetry.swift */; };
+		FBDEA06953944E7592B57B2D /* ProDockPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF7EA681368438990048611 /* ProDockPanel.swift */; };
+		C6859D16E1CD45C6AC7F9013 /* ProDockItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3769CB63DA9E4DF48DEED46B /* ProDockItemView.swift */; };
+		346B26808E6A4119A7C11DC7 /* ProDockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 739C538BC42D4C4285EF2FBE /* ProDockView.swift */; };
+		FFACA3407F1846D59F2AD330 /* ProDockWidgetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47F1274C614644E1B28E3381 /* ProDockWidgetsView.swift */; };
 		BB918BB52CF7613400931236 /* CGRect.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB918BB42CF7613200931236 /* CGRect.swift */; };
 		BBA153F62C115DDA00119C02 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA153F52C115DDA00119C02 /* AppDelegate.swift */; };
 		BBA153F82C11604400119C02 /* SharedPreviewWindowCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA153F72C11604400119C02 /* SharedPreviewWindowCoordinator.swift */; };
@@ -428,6 +436,14 @@
 		BB7CD3C82EE54DDC00412546 /* TrackpadGestureModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadGestureModifier.swift; sourceTree = "<group>"; };
 		BB8247782C2889B20098A440 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BB90A5EC2DFA13E000857722 /* CalendarInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarInfo.swift; sourceTree = "<group>"; };
+		95F3421F3946460CA49A4B9B /* ProDockModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockModels.swift; sourceTree = "<group>"; };
+		879CCA3A34454D2F9FF27AD9 /* ProDockSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockSettingsView.swift; sourceTree = "<group>"; };
+		081AFC81A9C24ED092C0F0A0 /* ProDockCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockCoordinator.swift; sourceTree = "<group>"; };
+		3691DFD644194885B16FF87B /* ProDockTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockTelemetry.swift; sourceTree = "<group>"; };
+		DAF7EA681368438990048611 /* ProDockPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockPanel.swift; sourceTree = "<group>"; };
+		3769CB63DA9E4DF48DEED46B /* ProDockItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockItemView.swift; sourceTree = "<group>"; };
+		739C538BC42D4C4285EF2FBE /* ProDockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockView.swift; sourceTree = "<group>"; };
+		47F1274C614644E1B28E3381 /* ProDockWidgetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProDockWidgetsView.swift; sourceTree = "<group>"; };
 		BB918BB42CF7613200931236 /* CGRect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGRect.swift; sourceTree = "<group>"; };
 		BBA153F52C115DDA00119C02 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		BBA153F72C11604400119C02 /* SharedPreviewWindowCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPreviewWindowCoordinator.swift; sourceTree = "<group>"; };
@@ -808,6 +824,7 @@
 				4763D2E6D3D7410695893D93 /* Links.swift */,
 				22877BDC0B154607B25B3A8B /* WindowActionsMenuController.swift */,
 				DAA46B46CA724CB39EB9FBA8 /* Window Gestures */,
+				DB7B32E51F95422C884BF561 /* ProDock */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -963,6 +980,7 @@
 				BBBD4AF12C8BDDC70074FFCF /* Intro */,
 				BB4B44492C372A42006680DC /* Hover Window */,
 				BBE7CC922C2244A600AB8F4D /* Settings */,
+				C3185539C2D44CBC8226F159 /* ProDock */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -987,11 +1005,32 @@
 			path = "Window Management";
 			sourceTree = "<group>";
 		};
-		BBB6C52E2DF3C883009E93C4 /* Models */ = {
+				DB7B32E51F95422C884BF561 /* ProDock */ = {
+			isa = PBXGroup;
+			children = (
+				081AFC81A9C24ED092C0F0A0 /* ProDockCoordinator.swift */,
+				3691DFD644194885B16FF87B /* ProDockTelemetry.swift */,
+			);
+			path = ProDock;
+			sourceTree = "<group>";
+		};
+		C3185539C2D44CBC8226F159 /* ProDock */ = {
+			isa = PBXGroup;
+			children = (
+				DAF7EA681368438990048611 /* ProDockPanel.swift */,
+				3769CB63DA9E4DF48DEED46B /* ProDockItemView.swift */,
+				739C538BC42D4C4285EF2FBE /* ProDockView.swift */,
+				47F1274C614644E1B28E3381 /* ProDockWidgetsView.swift */,
+			);
+			path = ProDock;
+			sourceTree = "<group>";
+		};
+BBB6C52E2DF3C883009E93C4 /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				BBB6C52F2DF3C884009E93C4 /* MediaInfo.swift */,
 				BB90A5EC2DFA13E000857722 /* CalendarInfo.swift */,
+				95F3421F3946460CA49A4B9B /* ProDockModels.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1031,6 +1070,7 @@
 				DA97BC625E094A429CF11C26F54C3418 /* SettingsTab.swift */,
 				56FC57C04580471A92B1269FE98871CE /* SettingsSidebar.swift */,
 				AE9C7D8765A140F0A595DD16 /* GesturesSettingsView.swift */,
+				879CCA3A34454D2F9FF27AD9 /* ProDockSettingsView.swift */,
 				42B9B5D70B7648AF97FC591B /* WindowGestures */,
 			);
 			path = Settings;
@@ -1340,6 +1380,14 @@
 				BB0036D02D24AAD20072C61E /* CGPoint.swift in Sources */,
 				BB5059322E0386B500BDD731 /* AudioOutputDevice.swift in Sources */,
 				BB90A5ED2DFA13E000857722 /* CalendarInfo.swift in Sources */,
+				75D3261202704867BB77CB20 /* ProDockModels.swift in Sources */,
+				CEF07F21728643918D51E99A /* ProDockSettingsView.swift in Sources */,
+				E92003EEF3CE4ADF88B97D9E /* ProDockCoordinator.swift in Sources */,
+				1CBD924517E043449E8C8FE4 /* ProDockTelemetry.swift in Sources */,
+				FBDEA06953944E7592B57B2D /* ProDockPanel.swift in Sources */,
+				C6859D16E1CD45C6AC7F9013 /* ProDockItemView.swift in Sources */,
+				346B26808E6A4119A7C11DC7 /* ProDockView.swift in Sources */,
+				FFACA3407F1846D59F2AD330 /* ProDockWidgetsView.swift in Sources */,
 				D08DB215A9314ACB99CBCEF594DB09BD /* SettingsForm.swift in Sources */,
 				5C8136954A20424993F24EFDCEC2263A /* SettingsBindings.swift in Sources */,
 				4CB232998DEA4BC180E92DB067882D54 /* WindowDisplayRows.swift in Sources */,
